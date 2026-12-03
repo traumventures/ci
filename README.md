@@ -4,9 +4,9 @@ Reusable GitHub Actions workflows: the one way every traumventures repository
 tests, builds and publishes.
 
 **Runners.** Private repositories run on our own runners on the dev box
-(`["self-hosted","traumventures","devbox"]`: one ephemeral org runner
-`devbox-1`, one fresh container per job, under the unprivileged `gh-ci`
-user's rootless Docker). Public repositories run on GitHub-hosted
+(`["self-hosted","traumventures","devbox"]`: four ephemeral org runners
+`devbox-1` to `devbox-4` in the runner group `generic`, one fresh container
+per job, under the unprivileged `gh-ci` user's rootless Docker). Public repositories run on GitHub-hosted
 `ubuntu-latest` (free for public repositories): our runner group does not
 serve public repositories, because anyone could open a pull request there that
 adds a workflow and runs its code on the dev box. The workflows pick the
@@ -16,8 +16,10 @@ repositories. Jobs a repository writes itself use
 `runs-on: [self-hosted, traumventures, devbox]` (private) or `ubuntu-latest`
 (public).
 
-The `deploy-production` workflows keep their own deploy runners (production
-credentials, devbox BuildKit cache).
+The `deploy-production` workflows run on the deploy runners `devbox-deploy-1`
+and `devbox-deploy-2` (runner group `deploy`, another user and Docker daemon):
+they hold production credentials, so the group admits only the deploy
+workflows of the deploying repositories on their deploy branches.
 
 | Workflow | Does |
 |---|---|
